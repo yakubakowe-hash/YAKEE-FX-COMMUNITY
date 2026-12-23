@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>YAKEE FX COMMUNITY</title>
+  <style>
+    :root{color-scheme:dark;--gold:#d6ad52;--bg:#101114;--panel:#191b20;--muted:#a7a9b0}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font:16px/1.55 Arial,sans-serif}
+    header{padding:22px max(6vw,20px);border-bottom:1px solid #303138;display:flex;justify-content:space-between;align-items:center}
+    .brand{font-weight:800;letter-spacing:1.4px;color:var(--gold)}main{max-width:980px;margin:54px auto;padding:0 20px}
+    h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;margin:0 0 16px}h1 span{color:var(--gold)}
+    p{color:var(--muted)}.hero{max-width:680px;margin-bottom:34px}.panel{background:var(--panel);border:1px solid #34363d;border-radius:16px;padding:22px;max-width:520px}
+    input,button{width:100%;padding:13px;margin:7px 0;border-radius:9px;font-size:1rem}
+    input{background:#101114;border:1px solid #444;color:white}button{background:var(--gold);border:0;color:#17130b;font-weight:700;cursor:pointer}
+    button.secondary{background:#30323a;color:white}.row{display:flex;gap:10px}.row button{flex:1}
+    .status{min-height:26px;color:var(--gold);font-size:.92rem}.small{font-size:.88rem}.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:36px}
+    .track{background:var(--panel);padding:18px;border:1px solid #303138;border-radius:12px}.track strong{color:var(--gold)}
+  </style>
+</head>
+<body>
+<header><div class="brand">YAKEE FX COMMUNITY</div><div class="small">FOREX • GOLD • EDUCATION</div></header>
+<main>
+  <section class="hero">
+    <h1>Learn the markets.<br><span>Build your discipline.</span></h1>
+    <p>A learning community for Forex and Gold education, market knowledge, risk awareness and trading discipline. No guaranteed-profit claims.</p>
+  </section>
+  <section class="panel">
+    <h2 id="formTitle">Create your account</h2>
+    <input id="name" autocomplete="name" placeholder="Your name (for registration)">
+    <input id="email" type="email" autocomplete="email" placeholder="Email address">
+    <input id="password" type="password" autocomplete="new-password" placeholder="Password (at least 6 characters)">
+    <div class="row"><button id="signup">Register</button><button class="secondary" id="login">Log in</button></div>
+    <button class="secondary" id="logout" hidden>Log out</button>
+    <div class="status" id="status" role="status"></div>
+    <p class="small" id="accountInfo">Register or log in to access your learning dashboard.</p>
+  </section>
+  <section class="tracks">
+    <div class="track"><strong>01 · Forex Foundations</strong><p>Currency pairs, pips, lots and market sessions.</p></div>
+    <div class="track"><strong>02 · Gold Essentials</strong><p>Understand gold markets and key influences.</p></div>
+    <div class="track"><strong>03 · Price Action</strong><p>Learn structure, trends and support/resistance.</p></div>
+    <div class="track"><strong>04 · Indicators</strong><p>Study indicators as supporting analytical tools.</p></div>
+    <div class="track"><strong>05 · Risk & Journaling</strong><p>Practice planning, risk awareness and review.</p></div>
+    <div class="track"><strong>06 · News & Fundamentals</strong><p>Learn how economic news can affect markets.</p></div>
+  </section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
