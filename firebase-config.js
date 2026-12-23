@@ -3,10 +3,10 @@
   This file contains Firebase web-app configuration, NOT an Admin SDK private key.
 */
 export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_WEB_APP_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_STORAGE_BUCKET",
-  messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
-  appId: "PASTE_YOUR_WEB_APP_ID"
+  apiKey:  "AIzaSyAOBdpYtcaUux1BznX5uNg9Ak9xlDkMwx0",
+  authDomain: "yakee-fx-community.firebaseapp.com",
+  projectId:  "yakee-fx-community",
+  storageBucket: "yakee-fx-community.firebasestorage.app",
+  messagingSenderId:  "237760519385",
+  appId: "1:237760519385:web:d5e89165ff801b937c72c8",
 };
