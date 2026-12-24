@@ -49,7 +49,11 @@ if (
     if (dashboard) {
       dashboard.hidden = !user;
     }
+const publicCourses = document.getElementById("publicCourses");
 
+if (publicCourses) {
+  publicCourses.hidden = !!user;
+}
     const authElements = [
       nameInput,
       emailInput,
