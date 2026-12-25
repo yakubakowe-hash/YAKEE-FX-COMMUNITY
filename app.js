@@ -101,9 +101,24 @@ function getCompleted() {
 }
 
 
-function saveCompleted(items) {
+async function saveCompleted(items) {
   if (!currentUser) return;
-  localStorage.setItem(`yakee-progress-${currentUser.uid}`, JSON.stringify(items));
+
+  completedLessons = items;
+
+  const completedCourses = courses
+    .filter(course =>
+      course.lessons.every((_, index) =>
+        completedLessons.includes(lessonKey(course.id, index))
+      )
+    )
+    .map(course => course.id);
+
+  await setDoc(doc(db, "learningProgress", currentUser.uid), {
+    completedLessons: completedLessons,
+    completedCourses: completedCourses,
+    updatedAt: serverTimestamp()
+  });
 }
 
 function lessonKey(courseId, lessonIndex) {
