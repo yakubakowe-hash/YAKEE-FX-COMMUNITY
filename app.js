@@ -194,16 +194,31 @@ function renderLesson() {
   $("nextLesson").disabled = activeLessonIndex === activeCourse.lessons.length - 1;
 }
 
-$("completeLesson").addEventListener("click", () => {
+$("completeLesson").addEventListener("click", async () => {
   if (!activeCourse) return;
-  const completed = getCompleted();
+
+  const completed = [...getCompleted()];
   const key = lessonKey(activeCourse.id, activeLessonIndex);
   const index = completed.indexOf(key);
-  if (index >= 0) completed.splice(index, 1);
-  else completed.push(key);
-  saveCompleted(completed);
-  renderDashboard();
-  renderLesson();
+
+  if (index >= 0) {
+    completed.splice(index, 1);
+  } else {
+    completed.push(key);
+  }
+
+  try {
+    statusEl.textContent = "Saving your learning progress...";
+
+    await saveCompleted(completed);
+
+    renderDashboard();
+    renderLesson();
+
+    statusEl.textContent = "Your learning progress has been saved successfully.";
+  } catch (error) {
+    statusEl.textContent = "Could not save your progress: " + error.message;
+  }
 });
 
 $("previousLesson").addEventListener("click", () => {
