@@ -93,7 +93,7 @@ const courses = [
 let currentUser = null;
 let activeCourse = null;
 let activeLessonIndex = 0;
-
+let db = null;
 let completedLessons = [];
 
 function getCompleted() {
