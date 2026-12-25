@@ -226,18 +226,37 @@ $("backToCourses").addEventListener("click", () => {
   $("courseGrid").scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-function showUser(user) {
+async function showUser(user) {
   currentUser = user || null;
   const signedIn = !!user;
+
   $("authView").hidden = signedIn;
   dashboardView.hidden = !signedIn;
 
   if (user) {
     const displayName = user.displayName || user.email || "Member";
+
     $("memberName").textContent = displayName;
     accountInfo.textContent = `Signed in as ${displayName}.`;
-    renderDashboard();
+
+    completedLessons = [];
+
+    try {
+      const progressRef = doc(db, "learningProgress", user.uid);
+      const progressSnap = await getDoc(progressRef);
+
+      if (currentUser?.uid !== user.uid) return;
+
+      if (progressSnap.exists()) {
+        completedLessons = progressSnap.data().completedLessons || [];
+      }
+
+      renderDashboard();
+    } catch (error) {
+      statusEl.textContent = "Could not load your learning progress: " + error.message;
+    }
   } else {
+    completedLessons = [];
     $("lessonArea").hidden = true;
     activeCourse = null;
     statusEl.textContent = "";
@@ -301,5 +320,6 @@ if (
     }
   });
 
-  onAuthStateChanged(auth, (user) => showUser(user));
-}
+  onAuthStateChanged(auth, async (user) => {
+  await showUser(user);
+});
