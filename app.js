@@ -289,7 +289,7 @@ if (
 } else {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  const db = getFirestore(app);
+  db = getFirestore(app);
 
   $("signup").addEventListener("click", async () => {
     statusEl.textContent = "";
