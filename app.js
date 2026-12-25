@@ -94,14 +94,12 @@ let currentUser = null;
 let activeCourse = null;
 let activeLessonIndex = 0;
 
+let completedLessons = [];
+
 function getCompleted() {
-  if (!currentUser) return [];
-  try {
-    return JSON.parse(localStorage.getItem(`yakee-progress-${currentUser.uid}`) || "[]");
-  } catch {
-    return [];
-  }
+  return completedLessons;
 }
+
 
 function saveCompleted(items) {
   if (!currentUser) return;
