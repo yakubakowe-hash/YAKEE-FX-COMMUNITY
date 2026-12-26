@@ -19,6 +19,7 @@ import { firebaseConfig } from "./firebase-config.js";
 const $ = (id) => document.getElementById(id);
 const statusEl = $("status");
 statusEl.textContent = "JavaScript is running successfully.";
+statusEl.textContent = "JavaScript is running successfully.";
 const accountInfo = $("accountInfo");
 const authView = $("authView");
 const dashboardView = $("dashboardView");
