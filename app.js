@@ -338,3 +338,4 @@ if (
   onAuthStateChanged(auth, async (user) => {
   await showUser(user);
 });
+}
