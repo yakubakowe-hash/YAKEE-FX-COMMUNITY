@@ -321,6 +321,7 @@ if (
   });
 
   $("login").addEventListener("click", async () => {
+  $("login").addEventListener("click", async () => {
   statusEl.textContent = "";
 
   try {
@@ -330,14 +331,18 @@ if (
       passwordInput.value
     );
 
+    await credential.user.reload();
+
     if (!credential.user.emailVerified) {
       await sendEmailVerification(credential.user);
+      await signOut(auth);
 
       statusEl.textContent =
         "Your email is not verified. A verification email has been sent. Please check your inbox and spam folder.";
-    } else {
-      statusEl.textContent = "Login successful.";
+      return;
     }
+
+    statusEl.textContent = "Login successful.";
 
   } catch (error) {
     statusEl.textContent = error.message;
