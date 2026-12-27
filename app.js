@@ -308,6 +308,7 @@ if (
     try {
       const credential = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(credential.user, { displayName: name });
+      await sendEmailVerification(credential.user);
       await setDoc(doc(db, "profiles", credential.user.uid), {
         email,
         displayName: name,
