@@ -321,14 +321,28 @@ if (
   });
 
   $("login").addEventListener("click", async () => {
-    statusEl.textContent = "";
-    try {
-      await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+  statusEl.textContent = "";
+
+  try {
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+
+    if (!credential.user.emailVerified) {
+      await sendEmailVerification(credential.user);
+
+      statusEl.textContent =
+        "Your email is not verified. A verification email has been sent. Please check your inbox and spam folder.";
+    } else {
       statusEl.textContent = "Login successful.";
-    } catch (error) {
-      statusEl.textContent = error.message;
     }
-  });
+
+  } catch (error) {
+    statusEl.textContent = error.message;
+  }
+});
 
   $("logout").addEventListener("click", async () => {
     try {
